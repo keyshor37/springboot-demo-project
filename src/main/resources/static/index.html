@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Tables</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #f7f1ea 0%, #efe6db 100%);
+            color: #2b1d14;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        .hero {
+            background: #fffaf5;
+            border: 1px solid #eadccf;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(60, 35, 20, 0.08);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 42px;
+            color: #3a2417;
+        }
+
+        .hero p {
+            margin: 0;
+            font-size: 18px;
+            color: #6b4b3a;
+            max-width: 700px;
+        }
+
+        .section {
+            background: #fffaf5;
+            border: 1px solid #eadccf;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(60, 35, 20, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 32px;
+            color: #3a2417;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            align-items: center;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d8c4b4;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 16px;
+            color: #2b1d14;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            border-color: #b86b3c;
+            box-shadow: 0 0 0 4px rgba(184, 107, 60, 0.15);
+        }
+
+        .checkbox-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            color: #4c3225;
+        }
+
+        .checkbox-wrap input {
+            width: 18px;
+            height: 18px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 22px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .primary-btn {
+            background: #b86b3c;
+            color: white;
+            box-shadow: 0 6px 16px rgba(184, 107, 60, 0.25);
+        }
+
+        .primary-btn:hover {
+            background: #9f5930;
+            transform: translateY(-1px);
+        }
+
+        .secondary-btn {
+            background: #fff;
+            color: #8a4f2c;
+            border: 1px solid #d8c4b4;
+        }
+
+        .secondary-btn:hover {
+            background: #f8ede3;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid #eadccf;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 20px rgba(60, 35, 20, 0.06);
+            transition: 0.2s ease;
+        }
+
+        .table-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(60, 35, 20, 0.1);
+        }
+
+        .table-card h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 28px;
+            color: #3a2417;
+        }
+
+        .table-card p {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #4c3225;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #2b1d14;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .available {
+            color: #1f8f45;
+        }
+
+        .not-available {
+            color: #c0392b;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #d8c4b4;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            color: #7b5d4a;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1,
+            .section h2 {
+                font-size: 28px;
+            }
+
+            .hero p,
+            .table-card p,
+            .checkbox-wrap {
+                font-size: 16px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <section class="hero">
+        <h1>Restaurant Tables</h1>
+        <p>Manage your dining tables, view availability, and prepare your reservation system step by step.</p>
+    </section>
+
+    <section class="section">
+        <h2>Load Tables</h2>
+        <div class="toolbar">
+            <button class="secondary-btn" onclick="loadTables()">Load Tables</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Add Table</h2>
+        <div class="form-grid">
+            <input type="number" id="tableNumber" placeholder="Table Number">
+            <input type="number" id="capacity" placeholder="Capacity">
+            <input type="text" id="location" placeholder="Location">
+            <label class="checkbox-wrap">
+                <input type="checkbox" id="available">
+                Available
+            </label>
+            <button class="primary-btn" onclick="addTable()">Add Table</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Available Tables</h2>
+        <div id="tablesContainer" class="tables-grid">
+            <div class="empty-state">Click "Load Tables" to display your restaurant tables.</div>
+        </div>
+    </section>
+</div>
+
+<script>
+    let editingTableId = null;
+
+    async function loadTables() {
+        const response = await fetch('/tables');
+        const tables = await response.json();
+
+        const container = document.getElementById('tablesContainer');
+        container.innerHTML = '';
+
+        if (tables.length === 0) {
+            container.innerHTML = '<div class="empty-state">No tables found yet. Add your first table above.</div>';
+            return;
+        }
+
+        tables.forEach(table => {
+            const card = document.createElement('div');
+            card.className = 'table-card';
+
+            card.innerHTML = `
+                <h3>Table ${table.tableNumber ?? 'N/A'}</h3>
+                <p><span class="label">ID:</span> ${table.id}</p>
+                <p><span class="label">Capacity:</span> ${table.capacity ?? 'N/A'}</p>
+                <p><span class="label">Location:</span> ${table.location ?? 'N/A'}</p>
+                <p><span class="label">Status:</span>
+                    <span class="status ${table.available ? 'available' : 'not-available'}">
+                        ${table.available ? 'Available' : 'Not Available'}
+                    </span>
+                </p>
+                <button class="secondary-btn" onclick="startEditTable(${table.id}, ${table.tableNumber ?? 'null'}, ${table.capacity ?? 'null'}, '${(table.location ?? '').replace(/'/g, "\\'")}', ${table.available})">Edit Table</button>
+                <button class="secondary-btn" onclick="deleteTable(${table.id})">Delete Table</button>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    function startEditTable(id, tableNumber, capacity, location, available) {
+        document.getElementById('tableNumber').value = tableNumber ?? '';
+        document.getElementById('capacity').value = capacity ?? '';
+        document.getElementById('location').value = location ?? '';
+        document.getElementById('available').checked = available;
+
+        editingTableId = id;
+        document.querySelector('.primary-btn').textContent = 'Save Changes';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function addTable() {
+        const table = {
+            tableNumber: parseInt(document.getElementById('tableNumber').value),
+            capacity: parseInt(document.getElementById('capacity').value),
+            location: document.getElementById('location').value,
+            available: document.getElementById('available').checked
+        };
+
+        const url = editingTableId ? `/tables/${editingTableId}` : '/tables';
+        const method = editingTableId ? 'PUT' : 'POST';
+
+        await fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(table)
+        });
+
+        document.getElementById('tableNumber').value = '';
+        document.getElementById('capacity').value = '';
+        document.getElementById('location').value = '';
+        document.getElementById('available').checked = false;
+
+        editingTableId = null;
+        document.querySelector('.primary-btn').textContent = 'Add Table';
+
+        loadTables();
+    }
+
+    async function deleteTable(id) {
+        await fetch(`/tables/${id}`, {
+            method: 'DELETE'
+        });
+
+        loadTables();
+    }
+</script>
+</body>
+</html>
